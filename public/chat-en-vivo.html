@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat en Vivo | POVYA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Alice&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/chat-en-vivo.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo-container">
+      <a href="index.html" class="logo">POVYA</a>
+      <img src="assets/img/1000320610.png" alt="Logo" class="logo-img">
+    </div>
+    <div class="header-buttons">
+      <a href="index.html" class="header-btn">← Volver al Inicio</a>
+      <a href="centro-ayuda.html" class="header-btn">📖 Centro de Ayuda</a>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR DE CHAT -->
+  <div class="chat-container">
+    <!-- SIDEBAR -->
+    <aside class="chat-sidebar">
+      <div class="agent-card">
+        <div class="agent-avatar">👨‍💼</div>
+        <div class="agent-name">Agente de Soporte</div>
+        <div class="agent-role">Equipo POVYA</div>
+        <div class="agent-status">
+          <span class="status-dot"></span>
+          En línea
+        </div>
+      </div>
+
+      <div class="chat-info">
+        <h3 class="info-title">Información del Chat</h3>
+        <div class="info-item">
+          <span>⏰</span>
+          <span>Horario: 7:00 AM - 8:00 PM</span>
+        </div>
+        <div class="info-item">
+          <span>⚡</span>
+          <span>Tiempo de respuesta: ~2 min</span>
+        </div>
+        <div class="info-item">
+          <span>🌍</span>
+          <span>Idioma: Español</span>
+        </div>
+      </div>
+
+      <div class="chat-info">
+        <h3 class="info-title">Acciones Rápidas</h3>
+        <div class="quick-actions">
+          <button class="quick-btn" onclick="enviarMensajeRapido('¿Cómo creo mi cuenta?')">
+            🆕 Crear cuenta
+          </button>
+          <button class="quick-btn" onclick="enviarMensajeRapido('Olvidé mi contraseña')">
+            🔐 Recuperar contraseña
+          </button>
+          <button class="quick-btn" onclick="enviarMensajeRapido('Problema técnico')">
+            ⚙️ Problema técnico
+          </button>
+          <button class="quick-btn" onclick="enviarMensajeRapido('Información sobre planes')">
+            💰 Información de planes
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL DE CHAT -->
+    <main class="chat-main">
+      <div class="chat-header">
+        <h2 class="chat-header-title">💬 Chat en Vivo</h2>
+        <div class="chat-header-actions">
+          <button class="header-action-btn" onclick="limpiarChat()">🗑️ Limpiar</button>
+          <button class="header-action-btn" onclick="descargarChat()">⬇️ Descargar</button>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="welcome-message">
+          <div class="welcome-icon">💬</div>
+          <h3>¡Bienvenido al Chat de Soporte POVYA!</h3>
+          <p>Estamos aquí para ayudarte. Escribe tu mensaje o selecciona una acción rápida.</p>
+        </div>
+      </div>
+
+      <div class="chat-input-container">
+        <div class="chat-input-wrapper">
+          <textarea 
+            class="chat-input" 
+            id="chatInput" 
+            placeholder="Escribe tu mensaje aquí..."
+            rows="1"
+            onkeypress="handleKeyPress(event)"
+          ></textarea>
+          <div class="input-actions">
+            <button class="input-btn" onclick="adjuntarArchivo()" title="Adjuntar archivo">
+              📎
+            </button>
+            <button class="input-btn send-btn" id="sendBtn" onclick="enviarMensaje()" title="Enviar mensaje">
+              ✈️
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+<script src="js/chat-en-vivo.js"></script>
+</body>
+</html>

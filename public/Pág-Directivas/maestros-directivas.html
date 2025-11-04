@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gestión de Maestros | POVYA Directivas</title>
+   <link rel="stylesheet" href="../css/Directivas_css/maestros-directivas.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo-container">
+      <span class="logo-text">🎓 POVYA - Directivas</span>
+    </div>
+    <div class="header-buttons">
+      <button class="btn btn-back" onclick="history.back()">← Volver al Panel</button>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="container">
+    <div class="page-header">
+      <h1 class="page-title">👨‍🏫 Gestión de Maestros</h1>
+      <p class="page-subtitle">Administra el registro completo de maestros del instituto</p>
+    </div>
+
+    <!-- ESTADÍSTICAS -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number" id="totalMaestros">0</div>
+        <div class="stat-label">Total de Maestros</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="totalMaterias">0</div>
+        <div class="stat-label">Materias Diferentes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="maestrosActivos">0</div>
+        <div class="stat-label">Maestros Activos</div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN PRINCIPAL -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">📋 Directorio de Maestros</h2>
+        <button class="btn-primary" onclick="abrirModalNuevo()">➕ Agregar Maestro</button>
+      </div>
+
+      <!-- FILTROS -->
+      <div class="filters">
+        <div class="filter-group">
+          <label>🔍 Buscar:</label>
+          <input type="text" id="searchInput" placeholder="Nombre, email o materia...">
+        </div>
+        <div class="filter-group">
+          <label>📚 Materia:</label>
+          <select id="materiaFilter">
+            <option value="">Todas las materias</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>📊 Estado:</label>
+          <select id="estadoFilter">
+            <option value="">Todos</option>
+            <option value="activo">Activo</option>
+            <option value="inactivo">Inactivo</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- TABLA DE MAESTROS -->
+      <div id="maestrosTableContainer">
+        <table class="maestros-table">
+          <thead>
+            <tr>
+              <th>Maestro</th>
+              <th>Materia</th>
+              <th>Email</th>
+              <th>Teléfono</th>
+              <th>Horario</th>
+              <th>Salón</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="maestrosTableBody">
+          </tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="empty-state" style="display: none;">
+        <div class="empty-state-icon">🔍</div>
+        <p class="empty-state-text">No se encontraron maestros</p>
+        <p>Prueba ajustando los filtros de búsqueda</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL AGREGAR/EDITAR MAESTRO -->
+  <div id="maestroModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Agregar Maestro</h3>
+        <button class="btn-close" onclick="cerrarModal()">&times;</button>
+      </div>
+      <form id="maestroForm" onsubmit="guardarMaestro(event)">
+        <input type="hidden" id="maestroId">
+        
+        <div class="form-group">
+          <label>Nombre Completo *</label>
+          <input type="text" id="nombre" required placeholder="Ej: María González">
+        </div>
+
+        <div class="form-group">
+  <label>Materias que Enseña *</label>
+  <select id="materias" multiple required style="height: 150px;">
+    <option value="Matemáticas">Matemáticas</option>
+    <option value="Ciencias Naturales">Ciencias Naturales</option>
+    <option value="Español">Español</option>
+    <option value="Historia">Historia</option>
+    <option value="Inglés">Inglés</option>
+    <option value="Educación Física">Educación Física</option>
+    <option value="Arte">Arte</option>
+    <option value="Música">Música</option>
+    <option value="Química">Química</option>
+    <option value="Física">Física</option>
+    <option value="Biología">Biología</option>
+    <option value="Geografía">Geografía</option>
+    <option value="Tecnología">Tecnología</option>
+    <option value="Informática">Informática</option>
+    <option value="Filosofía">Filosofía</option>
+    <option value="Emprendimiento">Emprendimiento</option>
+  </select>
+  <small style="color: #666; font-size: 12px;">
+    Mantén presionada la tecla Ctrl (o Cmd en Mac) para seleccionar múltiples materias
+  </small>
+</div>
+
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" id="email" required placeholder="ejemplo@povya.edu">
+        </div>
+
+        <div class="form-group">
+          <label>Teléfono *</label>
+          <input type="tel" id="telefono" required placeholder="+57 300 123 4567">
+        </div>
+
+        <div class="form-group">
+          <label>Horario *</label>
+          <input type="text" id="horario" required placeholder="Lun-Vie 8:00-12:00">
+        </div>
+
+        <div class="form-group">
+          <label>Salón/Aula *</label>
+          <input type="text" id="salon" required placeholder="Aula 201">
+        </div>
+
+        <div class="form-group">
+          <label>Estado *</label>
+          <select id="estado" required>
+            <option value="activo">Activo</option>
+            <option value="inactivo">Inactivo</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" onclick="cerrarModal()">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIÓN -->
+  <div id="notification" class="notification"></div>
+ <script src="../js/Directiva_js/maestros-directivas.js"></script> 
+</body>
+</html>
+

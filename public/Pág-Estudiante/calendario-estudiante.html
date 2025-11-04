@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calendario Escolar | POVYA Maestro</title>
+   <link rel="stylesheet" href="../css/Estudiantes_css/calendario-estudiante.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo-container">
+      <div class="logo-img">P</div>
+      <span class="logo-text">POVYA</span>
+    </div>
+    <div class="header-buttons">
+      <button class="btn btn-back" onclick="history.back()">← Volver al Inicio</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <h1 class="page-title">
+        <span class="title-icon">📅</span>
+        Calendario Escolar
+      </h1>
+      <p class="page-subtitle">Consulta los eventos institucionales y académicos del año lectivo</p>
+    </div>
+
+    <!-- Resumen Mensual -->
+    <div class="monthly-summary">
+      <h2 class="summary-title">📊 Resumen del Mes</h2>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <div class="summary-number" id="totalEventos">0</div>
+          <div class="summary-label">Total Eventos</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-number" id="eventosAcademicos">0</div>
+          <div class="summary-label">Académicos</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-number" id="eventosInstitucionales">0</div>
+          <div class="summary-label">Institucionales</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-number" id="eventosFestivos">0</div>
+          <div class="summary-label">Festivos</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Calendario -->
+    <div class="calendar-section">
+      <div class="calendar-header">
+        <div class="calendar-nav">
+          <button class="btn-nav" id="prevMonth" title="Mes anterior">◀</button>
+          <span class="current-month" id="currentMonth"></span>
+          <button class="btn-nav" id="nextMonth" title="Mes siguiente">▶</button>
+        </div>
+        <div class="calendar-legend">
+          <div class="legend-item">
+            <div class="legend-color" style="background: #f44336;"></div>
+            <span>Académico</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #ff9800;"></div>
+            <span>Institucional</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #9c27b0;"></div>
+            <span>Festivo</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #4caf50;"></div>
+            <span>Deportivo</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color" style="background: #2f80ed;"></div>
+            <span>Cultural</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="filters">
+        <div class="filter-group">
+          <label>🏷️ Tipo:</label>
+          <select id="tipoFilter">
+            <option value="">Todos los tipos</option>
+            <option value="academico">📚 Académico</option>
+            <option value="institucional">🏛️ Institucional</option>
+            <option value="festivo">🎉 Festivo</option>
+            <option value="deportivo">⚽ Deportivo</option>
+            <option value="cultural">🎭 Cultural</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Lista de Eventos -->
+      <div class="events-grid" id="eventsList"></div>
+    </div>
+  </main>
+ <script src="../js/Estudiante_js/calendario-estudiante.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calendario Escolar | POVYA Directivas</title>
+    <link rel="stylesheet" href="../css/Directivas_css/calendario-directiva.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo-container">
+      <span class="logo-text">🎓 POVYA - Directivas</span>
+    </div>
+    <div class="header-buttons">
+      <button class="btn btn-back" onclick="history.back()">← Volver al Panel</button>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="container">
+    <div class="page-header">
+      <h1 class="page-title">
+        <span>📅</span>
+        Gestión de Calendario Escolar
+      </h1>
+      <p class="page-subtitle">Administra los eventos institucionales y académicos del año lectivo</p>
+    </div>
+
+    <!-- Resumen Mensual -->
+    <div class="monthly-summary">
+      <h2 class="summary-title">📊 Resumen del Mes</h2>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <div class="summary-number" id="totalEventos">0</div>
+          <div class="summary-label">Total Eventos</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-number" id="eventosAcademicos">0</div>
+          <div class="summary-label">Académicos</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-number" id="eventosInstitucionales">0</div>
+          <div class="summary-label">Institucionales</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-number" id="eventosFestivos">0</div>
+          <div class="summary-label">Festivos</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Calendario -->
+    <div class="calendar-section">
+      <div class="calendar-header">
+        <div class="calendar-nav">
+          <button class="btn-nav" id="prevMonth">◀</button>
+          <span class="current-month" id="currentMonth"></span>
+          <button class="btn-nav" id="nextMonth">▶</button>
+        </div>
+        <button class="btn-add-event" onclick="abrirModalNuevo()">➕ Agregar Evento</button>
+      </div>
+
+      <div class="calendar-legend">
+        <div class="legend-item">
+          <div class="legend-color" style="background: #f44336;"></div>
+          <span>Académico</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #ff9800;"></div>
+          <span>Institucional</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #9c27b0;"></div>
+          <span>Festivo</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #4caf50;"></div>
+          <span>Deportivo</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #2f80ed;"></div>
+          <span>Cultural</span>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="filters">
+        <div class="filter-group">
+          <label>🏷️ Tipo:</label>
+          <select id="tipoFilter">
+            <option value="">Todos los tipos</option>
+            <option value="academico">📚 Académico</option>
+            <option value="institucional">🏛️ Institucional</option>
+            <option value="festivo">🎉 Festivo</option>
+            <option value="deportivo">⚽ Deportivo</option>
+            <option value="cultural">🎭 Cultural</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Lista de Eventos -->
+      <div class="events-grid" id="eventsList"></div>
+    </div>
+  </main>
+
+  <!-- MODAL AGREGAR/EDITAR EVENTO -->
+  <div id="eventoModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Agregar Evento</h3>
+        <button class="btn-close" onclick="cerrarModal()">&times;</button>
+      </div>
+      <form id="eventoForm" onsubmit="guardarEvento(event)">
+        <input type="hidden" id="eventoId">
+        
+        <div class="form-group">
+          <label>Título del Evento *</label>
+          <input type="text" id="titulo" required placeholder="Ej: Inicio de Clases">
+        </div>
+
+        <div class="form-group">
+          <label>Fecha *</label>
+          <input type="date" id="fecha" required>
+        </div>
+
+        <div class="form-group">
+          <label>Tipo de Evento *</label>
+          <select id="tipo" required>
+            <option value="">Seleccionar tipo</option>
+            <option value="academico">📚 Académico</option>
+            <option value="institucional">🏛️ Institucional</option>
+            <option value="festivo">🎉 Festivo</option>
+            <option value="deportivo">⚽ Deportivo</option>
+            <option value="cultural">🎭 Cultural</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Descripción *</label>
+          <textarea id="descripcion" required placeholder="Describe el evento con detalle..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Icono (Emoji)</label>
+          <input type="text" id="icono" placeholder="📚" maxlength="2">
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" onclick="cerrarModal()">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar Evento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIÓN -->
+  <div id="notification" class="notification"></div>
+<script src="../js/Directiva_js/calendario.js"></script>
+</body>
+</html>

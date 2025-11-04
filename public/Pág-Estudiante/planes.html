@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Planes de Estudio | POVYA</title>
+   <link rel="stylesheet" href="../css/Estudiantes_css/planes-estudiante.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo-container">
+      <img src="assets/img/1000320610.png" alt="POVYA" class="logo-img">
+      <span class="logo-text">POVYA</span>
+    </div>
+    <div class="header-buttons">
+      <button class="btn btn-back" onclick="history.back()">← Volver al Inicio</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">📋 Planes de Estudio 2025</h1>
+    <p class="page-subtitle">Consulta los planes académicos organizados por materia y sigue tu progreso.</p>
+
+    <!-- Resumen del Plan -->
+    <div class="plan-resumen">
+      <h2>📚 Plan Académico - Grado 10° Bachillerato</h2>
+      <p>Año lectivo 2025 | Periodo: Enero - Noviembre</p>
+      <div class="plan-stats">
+        <div class="plan-stat">
+          <div class="plan-stat-number" id="totalMaterias">0</div>
+          <div class="plan-stat-label">Materias</div>
+        </div>
+        <div class="plan-stat">
+          <div class="plan-stat-number" id="totalTemas">0</div>
+          <div class="plan-stat-label">Temas Totales</div>
+        </div>
+        <div class="plan-stat">
+          <div class="plan-stat-number" id="temasCompletados">0</div>
+          <div class="plan-stat-label">Completados</div>
+        </div>
+        <div class="plan-stat">
+          <div class="plan-stat-number" id="temasEnProgreso">0</div>
+          <div class="plan-stat-label">En Progreso</div>
+        </div>
+        <div class="plan-stat">
+          <div class="plan-stat-number" id="progresoTotal">0%</div>
+          <div class="plan-stat-label">Progreso</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('planes')">📚 Planes por Materia</button>
+      <button class="tab" onclick="switchTab('todos')">📝 Todos los Temas</button>
+    </div>
+
+    <!-- Tab: Planes por Materia -->
+    <div id="tab-planes" class="tab-content active">
+      <div id="planesContainer" class="materias-accordion"></div>
+    </div>
+
+    <!-- Tab: Todos los Temas -->
+    <div id="tab-todos" class="tab-content">
+      <section class="section">
+        <div class="filters">
+          <div class="filter-group">
+            <label>📚 Materia:</label>
+            <select id="materiaFilter">
+              <option value="">Todas las materias</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>✅ Estado:</label>
+            <select id="estadoFilter">
+              <option value="">Todos los estados</option>
+              <option value="completado">✅ Completados</option>
+              <option value="en-progreso">🔄 En Progreso</option>
+              <option value="pendiente">⏳ Pendientes</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>📅 Periodo:</label>
+            <select id="periodoFilter">
+              <option value="">Todos los periodos</option>
+              <option value="1">Periodo 1</option>
+              <option value="2">Periodo 2</option>
+              <option value="3">Periodo 3</option>
+              <option value="4">Periodo 4</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div id="allTemasList" class="all-temas-grid"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-state-icon">🔍</div>
+          <p>No se encontraron temas con los filtros seleccionados.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal de Detalle -->
+  <div id="temaModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle"></h3>
+        <button class="btn-close" onclick="closeModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <h4>📖 Descripción</h4>
+          <p id="modalDescripcion"></p>
+        </div>
+        <div class="modal-section">
+          <h4>🎯 Objetivos de Aprendizaje</h4>
+          <ul class="objetivos-list" id="modalObjetivos"></ul>
+        </div>
+        <div class="modal-section">
+          <h4>📚 Recursos Disponibles</h4>
+          <div class="recursos-list" id="modalRecursos"></div>
+        </div>
+        <div class="modal-section">
+          <h4>ℹ️ Información Adicional</h4>
+          <p id="modalInfo"></p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="descargarRecursos()">📥 Descargar Recursos</button>
+        <button class="btn-success" onclick="marcarCompletado()">✅ Marcar Completado</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="notification" class="notification"></div>
+  <script src="../js/Estudiante_js/planes-estudiante.js"></script>
+</body>
+</html>

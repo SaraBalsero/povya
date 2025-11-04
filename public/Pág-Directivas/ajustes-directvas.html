@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajustes - Perfil Directiva - POVYA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Alice&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="../css/Directivas_css/ajustes-directivas.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo-container">
+      <a href="../directivas.html" class="logo">POVYA</a>
+      <img src="../assets/img/1000320610.png" alt="Logo" class="logo-image">
+    </div>
+    <nav class="nav-links">
+      <a href="../directivas.html">Inicio</a>
+      <a href="perfil-directivas.html">Ver Perfil</a>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main>
+    <div class="ajustes-container">
+      <h1 class="page-title">Editar Perfil</h1>
+      <p class="page-subtitle">Actualiza tu información administrativa</p>
+
+      <!-- FOTO DE PERFIL -->
+      <div class="foto-section">
+        <img src="../assets/img/usuario.png" alt="Foto de perfil" class="foto-preview" id="fotoPreview">
+        <label for="fotoInput" class="foto-upload-btn">Cambiar foto de perfil</label>
+        <input type="file" id="fotoInput" accept="image/*">
+      </div>
+
+      <!-- FORMULARIO -->
+      <form id="formAjustes" class="form-section">
+        <div class="form-group">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" value="Dr. Carlos Alberto Restrepo Vélez" required>
+        </div>
+
+        <div class="form-group">
+          <label for="id-directiva">ID Directiva</label>
+          <input type="text" id="id-directiva" value="D-20201234" disabled>
+          <small>El ID de directiva no puede ser modificado</small>
+        </div>
+
+        <div class="form-group">
+          <label for="cargo">Cargo</label>
+          <select id="cargo" required>
+            <option value="">Selecciona un cargo</option>
+            <option value="Rector" selected>Rector</option>
+            <option value="Vicerrector Académico">Vicerrector Académico</option>
+            <option value="Vicerrector Administrativo">Vicerrector Administrativo</option>
+            <option value="Coordinador Académico">Coordinador Académico</option>
+            <option value="Coordinador de Convivencia">Coordinador de Convivencia</option>
+            <option value="Secretario General">Secretario General</option>
+            <option value="Director de Área">Director de Área</option>
+            <option value="Jefe de Departamento">Jefe de Departamento</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="correo">Correo institucional</label>
+          <input type="email" id="correo" value="carlos.restrepo@povya.edu.co" required>
+        </div>
+
+        <div class="form-group">
+          <label for="departamento">Departamento</label>
+          <input type="text" id="departamento" value="Dirección General" required>
+        </div>
+
+        <div class="form-group">
+          <label for="fecha-nombramiento">Fecha de nombramiento</label>
+          <input type="date" id="fecha-nombramiento" value="2020-02-10" required>
+        </div>
+
+        <div class="form-group">
+          <label for="telefono">Teléfono de contacto</label>
+          <input type="tel" id="telefono" value="+57 300 123 4567" required>
+        </div>
+
+        <div class="form-group">
+          <label for="extension">Extensión</label>
+          <input type="text" id="extension" value="101" required>
+        </div>
+
+        <div class="form-group">
+          <label for="direccion">Dirección</label>
+          <input type="text" id="direccion" value="Carrera 80 #50-35, Medellín" required>
+        </div>
+
+        <div class="form-group">
+          <label for="titulos">Títulos académicos</label>
+          <textarea id="titulos" required>Doctorado en Educación, Maestría en Administración Educativa</textarea>
+          <small>Separa los títulos con comas</small>
+        </div>
+
+        <div class="form-group">
+          <label for="experiencia">Años de experiencia</label>
+          <input type="number" id="experiencia" value="15" min="0" max="50" required>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-guardar">Guardar cambios</button>
+          <button type="button" class="btn btn-cancelar" onclick="window.location.href='perfil-directiva.html'">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- MENSAJE DE ÉXITO -->
+  <div class="mensaje" id="mensaje">
+    ✓ Cambios guardados exitosamente
+  </div>
+  <script src="../js/Directiva_js/ajustes-directivas.js"></script>
+</body>
+</html>

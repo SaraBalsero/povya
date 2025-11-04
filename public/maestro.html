@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POVYA - Perfil de Maestro</title>
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alice&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/Maestro_css/index-maestro.css">
+</head>
+<body>
+ <!-- HEADER -->
+<header class="header">
+    <div class="logo-container">
+        <span class="logo-text">POVYA</span>
+        <img src="assets/img/1000320610.png" alt="Logo" class="logo-image">
+    </div>
+
+    <nav class="header-links">
+        <a href="#about-section">quiénes somos</a>
+        <a href="#footer-section">contacto</a>
+    </nav>
+</header>
+
+  <!-- PANEL DIAGONAL -->
+<aside class="diagonal-panel closed" id="diagonalPanel">
+    <div class="panel-content">
+        <button class="toggle-btn" onclick="togglePanel()">
+            <span id="toggleIcon">→</span>
+        </button>
+
+        <div class="panel-profile">
+            <img src="assets/img/usuario.png" alt="Perfil" class="panel-profile-photo">
+            <a href="Pág-Maestro/perfil-maestro.html" class="panel-profile-name" id="teacherName">Mi Perfil</a>
+        </div>
+
+        <nav class="panel-menu">
+            <a href="Pág-Maestro/cronograma.html" class="panel-menu-item">
+                <img src="assets/img/calendario.png" alt="Cronograma" class="panel-icon">
+                <span>Cronograma</span>
+            </a>
+            <a href="Pág-Maestro/estudiantes-maestro.html" class="panel-menu-item">
+                <img src="assets/img/chat.png" alt="Estudiantes" class="panel-icon">
+                <span>Estudiantes</span>
+            </a>
+            <a href="Pág-Maestro/planes-maestro.html" class="panel-menu-item">
+                <img src="assets/img/educacion.png" alt="Planes" class="panel-icon">
+                <span>Planes de Estudio</span>
+            </a>
+            <a href="Pág-Maestro/calendario-maestro.html" class="panel-menu-item">
+                <img src="assets/img/calendario.png" alt="Calendario" class="panel-icon">
+                <span>Calendario Escolar</span>
+            </a>
+        </nav>  
+    </div>
+</aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main-content">
+      <!-- Bienvenida -->
+<section class="welcome-box">
+    <div class="welcome-content-grid">
+        <div class="welcome-text">
+            <h1 class="welcome-title">Bienvenido a tu Perfil de Maestro</h1>
+            <p class="welcome-description">
+                <!-- AQUÍ PUEDES AGREGAR TU TEXTO EXPLICATIVO -->
+                Desde POVYA puedes gestionar tus clases, estudiantes y materiales de manera eficiente. 
+                <strong>Planifica</strong> tus actividades, <strong>Organiza</strong> tus recursos, 
+                <strong>Visualiza</strong> el progreso de tus estudiantes y <strong>Aprende</strong> 
+                nuevas estrategias pedagógicas.
+                
+                Administra tu cronograma, comparte materiales educativos y mantén comunicación 
+                directa con tus estudiantes y sus familias.
+                <!-- FIN DEL TEXTO EDITABLE -->
+            </p>
+            <div class="welcome-features">
+                <div class="feature-item">
+                    <img src="assets/img/educacion.png" alt="Gestión" class="feature-icon-img">
+                    <span>Gestión de Contenidos</span>
+                </div>
+                <div class="feature-item">
+                    <img src="assets/img/calendario.png" alt="Planificación" class="feature-icon-img">
+                    <span>Planificación Académica</span>
+                </div>
+                <div class="feature-item">
+                    <img src="assets/img/atencion-al-cliente.png" alt="Evaluación" class="feature-icon-img">
+                    <span>Evaluación Continua</span>
+                </div>
+            </div>
+        </div>
+        <div class="welcome-mascot">
+            <!-- AQUÍ PUEDES PONER LA IMAGEN DE TU MASCOTA -->
+            <img src="assets/img/ovy.jpg" alt="Mascota POVYA" class="mascot-image">
+        </div>
+    </div>
+</section>
+
+<!-- ¿Qué puedes hacer en tu perfil? -->
+<section class="profile-utilities-section">
+    <div class="utilities-container">
+        <h2 class="utilities-title">¿Qué Puedes Hacer en Tu Perfil de Maestro?</h2>
+        <p class="utilities-description">
+            Como maestro, tienes acceso a herramientas completas para gestionar 
+            tu labor educativa y mejorar la experiencia de aprendizaje.
+        </p>
+        
+        <div class="utilities-grid">
+            <div class="utility-card">
+                <div class="utility-icon">
+                    <img src="assets/img/educacion.png" alt="Contenidos">
+                </div>
+                <h3 class="utility-card-title">Gestión de Contenidos</h3>
+                <ul class="utility-list">
+                    <li>✅ Crea y comparte planes de estudio</li>
+                    <li>✅ Sube materiales didácticos</li>
+                    <li>✅ Organiza recursos por materia</li>
+                </ul>
+            </div>
+
+            <div class="utility-card">
+                <div class="utility-icon">
+                    <img src="assets/img/calendario.png" alt="Cronograma">
+                </div>
+                <h3 class="utility-card-title">Planificación Académica</h3>
+                <ul class="utility-list">
+                    <li>✅ Programa tareas y exámenes</li>
+                    <li>✅ Gestiona tu cronograma de clases</li>
+                    <li>✅ Coordina actividades educativas</li>
+                </ul>
+            </div>
+
+            <div class="utility-card">
+                <div class="utility-icon">
+                    <img src="assets/img/chat.png" alt="Estudiantes">
+                </div>
+                <h3 class="utility-card-title">Gestión de Estudiantes</h3>
+                <ul class="utility-list">
+                    <li>✅ Consulta información por grupo</li>
+                    <li>✅ Registra calificaciones</li>
+                    <li>✅ Comunícate con estudiantes</li>
+                </ul>
+            </div>
+
+            <div class="utility-card">
+                <div class="utility-icon">
+                    <img src="assets/img/atencion-al-cliente.png" alt="Seguimiento">
+                </div>
+                <h3 class="utility-card-title">Seguimiento y Reportes</h3>
+                <ul class="utility-list">
+                    <li>✅ Visualiza estadísticas de desempeño</li>
+                    <li>✅ Genera reportes académicos</li>
+                    <li>✅ Monitorea el progreso grupal</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+      <!-- Noticias y Eventos -->
+      <section class="carousel-container" id="noticias">
+          <h2 class="carousel-title">📸 Noticias y Eventos Destacados</h2>
+          <div class="carousel">
+              <div class="carousel-slides" id="carouselSlides">
+                  <div class="carousel-slide" style="background: url('./images/carousel/slide1.jpg');">Feria de Ciencias</div>
+                  <div class="carousel-slide" style="background: url('./images/carousel/slide2.jpg');">Día del Estudiante</div>
+                  <div class="carousel-slide" style="background: url('./images/carousel/slide3.jpg');">Logros Deportivos</div>
+              </div>
+              <button class="carousel-nav prev" onclick="moveCarousel(-1)">❮</button>
+              <button class="carousel-nav next" onclick="moveCarousel(1)">❯</button>
+          </div>
+          <div class="carousel-indicators" id="carouselIndicators"></div>
+      </section>
+       <!-- NUEVO: Anuncios en Texto -->
+      <section class="anuncios-texto-section" id="anuncios-texto">
+          <h2 class="section-title">📢 Anuncios Institucionales</h2>
+          <div class="anuncios-texto-container" id="anunciosTexto">
+              <!-- Cargado dinámicamente desde anuncios sin imágenes -->
+          </div>
+      </section>
+
+      <!-- Estadísticas -->
+      <section class="stats-section">
+        <h2 class="stats-title">Estadísticas Rápidas</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number" id="totalStudents">87</div>
+            <div class="stat-label">Estudiantes Totales</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="totalGroups">4</div>
+            <div class="stat-label">Grupos Asignados</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="upcomingExams">3</div>
+            <div class="stat-label">Exámenes Próximos</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="pendingTasks">12</div>
+            <div class="stat-label">Tareas Pendientes</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Actividades recientes -->
+      <section class="recent-activity">
+        <h2 class="activity-title">Actividades Recientes</h2>
+        <div class="activity-item">
+          <div class="activity-date">Hace 2 horas</div>
+          <div class="activity-text">Subiste material: "Ecuaciones Cuadráticas" para 7-A</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-date">Hoy, 9:30 AM</div>
+          <div class="activity-text">Programaste un examen para el 15 de octubre en 8-B</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-date">Ayer, 4:15 PM</div>
+          <div class="activity-text">Actualizaste las calificaciones del grupo 7-A</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-date">02 Oct, 2025</div>
+          <div class="activity-text">Creaste nuevo tema en Planes de Estudio: "Funciones Trigonométricas"</div>
+        </div>
+      </section>
+
+      <!-- Quiénes somos -->
+<section class="about-section" id="about-section">
+    <h2 class="about-title">Quiénes Somos</h2>
+    <p class="about-description">
+        Somos un equipo de estudiantes comprometidos con el desarrollo de una página web 
+        que ayude a innovar la administración educativa con una plataforma visual y 
+        estructuralmente llamativa.
+    </p>
+    <div class="team-grid">
+        <div class="team-member">
+            <img src="assets/img/team/member1.jpg" alt="Miembro 1" class="team-photo">
+            <h3 class="team-name">Sara Sharin Balsero Gaviria</h3>
+            <p class="team-role">Líder, Desarrolladora y Programadora Principal</p>
+        </div>
+
+        <div class="team-member">
+            <img src="assets/img/team/member2.jpg" alt="Miembro 2" class="team-photo">
+            <h3 class="team-name">Leslie Daniela Bernal Cañola</h3>
+            <p class="team-role">Diseñadora Principal</p>
+        </div>
+    </div>
+</section>
+
+<!-- Mascota decorativa -->
+<section class="mascot-section">
+    <img src="assets/img/ovy.jpg" alt="Mascota POVYA" class="floating-mascot">
+    <p class="mascot-text">¡Apoyamos tu labor educativa!</p>
+</section>
+  </main>
+   <footer class="footer" id="footer-section">
+    <div class="footer-container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 class="footer-title">POVYA</h3>
+                <p>Planifica, Organiza, Visualiza y Aprende</p>
+            </div>
+
+            <div class="footer-section">
+                <h3 class="footer-title">Enlaces Rápidos</h3>
+                <ul class="footer-links">
+                    <li><a href="#about-section">Quiénes Somos</a></li>
+                    <li><a href="Pág-Maestro/perfil-maestro.html">Mi Perfil</a></li>
+                    <li><a href="Pág-Maestro/cronograma.html">Cronograma</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3 class="footer-title">Síguenos</h3>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/tu_pagina" target="_blank" class="social-icon" aria-label="Facebook">
+                        <img src="assets/img/facebook.png" alt="Facebook">
+                    </a>
+                    <a href="https://www.instagram.com/tu_perfil" target="_blank" class="social-icon" aria-label="Instagram">
+                        <img src="assets/img/instagram.png" alt="Instagram">
+                    </a>
+                    <a href="https://twitter.com/tu_usuario" target="_blank" class="social-icon" aria-label="Twitter">
+                        <img src="assets/img/logotipos.png" alt="Twitter">
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 POVYA. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</footer>
+
+  <!-- Scripts -->
+  <script src="js/Maestro_js/index-maestro.js"></script>
+</body>
+</html>

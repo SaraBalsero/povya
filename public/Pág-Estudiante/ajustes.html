@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajustes - Perfil Estudiante - POVYA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Alice&display=swap" rel="stylesheet">
+     <link rel="stylesheet" href="../css/Estudiantes_css/ajustes.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo-container">
+      <a href="../estudiante.html" class="logo">POVYA</a>
+      <img src="../assets/img/1000320610.png" alt="Logo" class="logo-image">
+    </div>
+    <nav class="nav-links">
+      <a href="../estudiante.html">Inicio</a>
+      <a href="perfil-estudiante.html">Ver Perfil</a>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main>
+    <div class="ajustes-container">
+      <h1 class="page-title">Editar Perfil</h1>
+      <p class="page-subtitle">Actualiza tu información personal</p>
+
+      <!-- FOTO DE PERFIL -->
+      <div class="foto-section">
+        <img src="../assets/img/usuario.png" alt="Foto de perfil" class="foto-preview" id="fotoPreview">
+        <label for="fotoInput" class="foto-upload-btn">Cambiar foto de perfil</label>
+        <input type="file" id="fotoInput" accept="image/*">
+      </div>
+
+      <!-- FORMULARIO -->
+      <form id="formAjustes" class="form-section">
+        <div class="form-group">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" value="Juan Sebastián Ramírez López" required>
+        </div>
+
+        <div class="form-group">
+          <label for="id-estudiante">ID Estudiante</label>
+          <input type="text" id="id-estudiante" value="E-20245089" disabled>
+          <small>El ID de estudiante no puede ser modificado</small>
+        </div>
+
+        <div class="form-group">
+          <label for="correo">Correo institucional</label>
+          <input type="email" id="correo" value="juan.ramirez@povya.edu.co" required>
+        </div>
+
+        <div class="form-group">
+          <label for="grado">Grado</label>
+          <select id="grado" required>
+            <option value="">Selecciona un grado</option>
+            <option value="6° A">6° A</option>
+            <option value="6° B">6° B</option>
+            <option value="7° A">7° A</option>
+            <option value="7° B">7° B</option>
+            <option value="8° A">8° A</option>
+            <option value="8° B">8° B</option>
+            <option value="9° A" selected>9° A</option>
+            <option value="9° B">9° B</option>
+            <option value="10° A">10° A</option>
+            <option value="10° B">10° B</option>
+            <option value="11° A">11° A</option>
+            <option value="11° B">11° B</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="fecha-nacimiento">Fecha de nacimiento</label>
+          <input type="date" id="fecha-nacimiento" value="2009-03-15" required>
+        </div>
+
+        <div class="form-group">
+          <label for="acudiente">Acudiente</label>
+          <input type="text" id="acudiente" value="María Fernanda López de Ramírez" required>
+        </div>
+
+        <div class="form-group">
+          <label for="telefono">Teléfono de contacto</label>
+          <input type="tel" id="telefono" value="+57 304 555 1234" required>
+        </div>
+
+        <div class="form-group">
+          <label for="direccion">Dirección</label>
+          <input type="text" id="direccion" value="Calle 45 #23-67, Medellín" required>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-guardar">Guardar cambios</button>
+          <button type="button" class="btn btn-cancelar" onclick="window.location.href='perfil-estudiante.html'">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- MENSAJE DE ÉXITO -->
+  <div class="mensaje" id="mensaje">
+    ✓ Cambios guardados exitosamente
+  </div>
+ <script src="../js/Estudiante_js/ajustes-estudiante.js"></script>
+</body>
+</html>

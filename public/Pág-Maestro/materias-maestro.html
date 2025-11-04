@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mis Materias | POVYA Maestro</title>
+  <link rel="stylesheet" href="../css/Maestro_css/materias-maestro.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo-container">
+      <div class="logo-img">P</div>
+      <span class="logo-text">POVYA</span>
+    </div>
+    <div class="header-buttons">
+      <button class="btn btn-back" onclick="history.back()">← Volver al Inicio</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">📚 Mis Materias</h1>
+    <p class="page-subtitle">Gestiona tus materias, revisa el progreso de tus estudiantes y accede a recursos educativos.</p>
+
+    <!-- Estadísticas -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number" id="totalMaterias">0</div>
+        <div class="stat-label">Materias Activas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="totalEstudiantes">0</div>
+        <div class="stat-label">Total Estudiantes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="horasSemanales">0</div>
+        <div class="stat-label">Horas/Semana</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="promedioGeneral">0</div>
+        <div class="stat-label">Promedio General</div>
+      </div>
+    </div>
+
+    <!-- Filtros -->
+    <section class="section">
+      <div class="filters">
+        <div class="filter-group">
+          <label>🔍</label>
+          <input type="text" id="searchInput" placeholder="Buscar materia...">
+        </div>
+        <div class="filter-group">
+          <label>📚 Grado:</label>
+          <select id="gradoFilter">
+            <option value="">Todos los grados</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Horario Semanal -->
+    <section class="section">
+      <h2 class="section-title">📅 Mi Horario Semanal</h2>
+      <table class="horario-table">
+        <thead>
+          <tr>
+            <th>Hora</th>
+            <th>Lunes</th>
+            <th>Martes</th>
+            <th>Miércoles</th>
+            <th>Jueves</th>
+            <th>Viernes</th>
+          </tr>
+        </thead>
+        <tbody id="horarioTable"></tbody>
+      </table>
+    </section>
+
+    <!-- Mis Materias -->
+    <section class="section">
+      <h2 class="section-title">📖 Detalle de Mis Materias</h2>
+      <div id="materiasList" class="materias-grid"></div>
+      <div id="emptyState" class="empty-state" style="display: none;">
+        <div class="empty-state-icon">📚</div>
+        <p>No se encontraron materias con los filtros seleccionados.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="notification" class="notification"></div>
+
+  <script src="../js/Maestro_js/materias-maestro.js"></script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centro de Ayuda | POVYA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Alice&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/centro-ayuda.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo-container">
+      <a href="index.html" class="logo">POVYA</a>
+      <img src="assets/img/1000320610.png" alt="Logo" class="logo-img">
+    </div>
+    <div class="header-buttons">
+      <a href="index.html" class="header-btn">← Volver al Inicio</a>
+      <a href="login.html" class="header-btn">Iniciar Sesión</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero-help">
+    <h1>📖 Centro de Ayuda</h1>
+    <p>Encuentra respuestas a tus preguntas y aprende a usar POVYA</p>
+    
+    <div class="search-container">
+      <input type="text" class="search-box" id="searchInput" placeholder="¿Qué necesitas buscar?">
+      <button class="search-btn" onclick="buscarAyuda()">🔍 Buscar</button>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="container">
+    <!-- CATEGORÍAS -->
+    <section class="categories-section">
+      <h2 class="section-title">Categorías de Ayuda</h2>
+      <div class="categories-grid">
+        <div class="category-card" onclick="mostrarCategoria('inicio')">
+          <div class="category-icon">🚀</div>
+          <h3>Primeros Pasos</h3>
+          <p>Aprende a configurar tu cuenta y comenzar a usar POVYA</p>
+          <span class="articles-count">8 artículos</span>
+        </div>
+
+        <div class="category-card" onclick="mostrarCategoria('estudiantes')">
+          <div class="category-icon">👨‍🎓</div>
+          <h3>Para Estudiantes</h3>
+          <p>Guías sobre cronogramas, materias y calificaciones</p>
+          <span class="articles-count">12 artículos</span>
+        </div>
+
+        <div class="category-card" onclick="mostrarCategoria('maestros')">
+          <div class="category-icon">👨‍🏫</div>
+          <h3>Para Maestros</h3>
+          <p>Gestión de clases, estudiantes y evaluaciones</p>
+          <span class="articles-count">15 artículos</span>
+        </div>
+
+        <div class="category-card" onclick="mostrarCategoria('directivas')">
+          <div class="category-icon">👔</div>
+          <h3>Para Directivas</h3>
+          <p>Administración, asignaciones y reportes institucionales</p>
+          <span class="articles-count">10 artículos</span>
+        </div>
+
+        <div class="category-card" onclick="mostrarCategoria('tecnico')">
+          <div class="category-icon">⚙️</div>
+          <h3>Soporte Técnico</h3>
+          <p>Solución de problemas comunes y configuración</p>
+          <span class="articles-count">14 artículos</span>
+        </div>
+
+        <div class="category-card" onclick="mostrarCategoria('seguridad')">
+          <div class="category-icon">🔒</div>
+          <h3>Seguridad y Privacidad</h3>
+          <p>Protege tu cuenta y gestiona tu información personal</p>
+          <span class="articles-count">6 artículos</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section class="faq-section">
+      <h2 class="section-title">Preguntas Frecuentes</h2>
+      
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          <h3>¿Cómo creo mi cuenta en POVYA?</h3>
+          <span class="faq-icon">▼</span>
+        </div>
+        <div class="faq-answer">
+          <p>Para crear tu cuenta en POVYA, sigue estos pasos:</p>
+          <p>1. Haz clic en el botón "Registrarse" en la página principal<br>
+          2. Selecciona tu tipo de usuario (Estudiante, Maestro o Directivas)<br>
+          3. Completa el formulario con tu información personal<br>
+          4. Verifica tu correo electrónico<br>
+          5. ¡Listo! Ya puedes iniciar sesión y comenzar a usar POVYA</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          <h3>¿Olvidé mi contraseña, qué hago?</h3>
+          <span class="faq-icon">▼</span>
+        </div>
+        <div class="faq-answer">
+          <p>Si olvidaste tu contraseña, puedes recuperarla fácilmente:</p>
+          <p>1. Ve a la página de inicio de sesión<br>
+          2. Haz clic en "¿Olvidaste tu contraseña?"<br>
+          3. Ingresa tu correo electrónico registrado<br>
+          4. Recibirás un enlace para restablecer tu contraseña<br>
+          5. Crea una nueva contraseña segura</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          <h3>¿Cómo consulto mis calificaciones siendo estudiante?</h3>
+          <span class="faq-icon">▼</span>
+        </div>
+        <div class="faq-answer">
+          <p>Para consultar tus calificaciones:</p>
+          <p>1. Inicia sesión con tu cuenta de estudiante<br>
+          2. Dirígete a la sección "Información Académica" en el menú lateral<br>
+          3. Allí encontrarás tus calificaciones organizadas por periodo y materia<br>
+          4. Puedes descargar reportes en PDF si lo necesitas</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          <h3>¿Cómo subo materiales de estudio siendo maestro?</h3>
+          <span class="faq-icon">▼</span>
+        </div>
+        <div class="faq-answer">
+          <p>Para compartir materiales con tus estudiantes:</p>
+          <p>1. Accede a tu perfil de maestro<br>
+          2. Ve a "Planes de Estudio" o "Mis Materias"<br>
+          3. Selecciona el grupo y materia correspondiente<br>
+          4. Haz clic en "Subir Material"<br>
+          5. Selecciona los archivos y añade una descripción<br>
+          6. Los estudiantes podrán acceder inmediatamente</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          <h3>¿Cómo asigno maestros a materias siendo directiva?</h3>
+          <span class="faq-icon">▼</span>
+        </div>
+        <div class="faq-answer">
+          <p>Para asignar maestros:</p>
+          <p>1. Ingresa con tu cuenta de directivas<br>
+          2. Ve a "Asignación de Materias"<br>
+          3. Selecciona la pestaña "Maestros a Grupos"<br>
+          4. Haz clic en "Nueva Asignación"<br>
+          5. Selecciona el maestro, grado, grupo y materia<br>
+          6. Guarda los cambios y el maestro verá su nueva asignación</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+          <h3>¿POVYA funciona en dispositivos móviles?</h3>
+          <span class="faq-icon">▼</span>
+        </div>
+        <div class="faq-answer">
+          <p>Sí, POVYA es completamente responsive y funciona en:</p>
+          <p>• Smartphones (Android e iOS)<br>
+          • Tablets<br>
+          • Computadoras de escritorio<br>
+          • Laptops<br><br>
+          Recomendamos usar navegadores actualizados como Chrome, Firefox, Safari o Edge para una mejor experiencia.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TUTORIALES -->
+    <section class="tutorials-section">
+      <h2 class="section-title">Tutoriales Paso a Paso</h2>
+      <div class="tutorials-grid">
+        <div class="tutorial-card">
+          <div class="tutorial-image">🎯</div>
+          <div class="tutorial-content">
+            <span class="tutorial-badge">Principiante</span>
+            <h3>Configuración Inicial de tu Perfil</h3>
+            <p>Aprende a personalizar tu perfil y configurar tus preferencias desde el primer día.</p>
+            <div class="tutorial-meta">
+              <span>⏱️ 5 min</span>
+              <a href="#" class="view-tutorial">Ver tutorial →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tutorial-card">
+          <div class="tutorial-image">📚</div>
+          <div class="tutorial-content">
+            <span class="tutorial-badge">Estudiante</span>
+            <h3>Cómo Consultar tu Cronograma</h3>
+            <p>Guía completa para visualizar tus tareas, exámenes y actividades programadas.</p>
+            <div class="tutorial-meta">
+              <span>⏱️ 7 min</span>
+              <a href="#" class="view-tutorial">Ver tutorial →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tutorial-card">
+          <div class="tutorial-image">👨‍🏫</div>
+          <div class="tutorial-content">
+            <span class="tutorial-badge">Maestro</span>
+            <h3>Registro de Calificaciones</h3>
+            <p>Tutorial para ingresar, editar y generar reportes de calificaciones de tus estudiantes.</p>
+            <div class="tutorial-meta">
+              <span>⏱️ 10 min</span>
+              <a href="#" class="view-tutorial">Ver tutorial →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tutorial-card">
+          <div class="tutorial-image">👔</div>
+          <div class="tutorial-content">
+            <span class="tutorial-badge">Directivas</span>
+            <h3>Gestión del Calendario Escolar</h3>
+            <p>Aprende a crear, editar y administrar eventos del calendario institucional.</p>
+            <div class="tutorial-meta">
+              <span>⏱️ 8 min</span>
+              <a href="#" class="view-tutorial">Ver tutorial →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tutorial-card">
+          <div class="tutorial-image">🔐</div>
+          <div class="tutorial-content">
+            <span class="tutorial-badge">Seguridad</span>
+            <h3>Protege tu Cuenta</h3>
+            <p>Consejos y mejores prácticas para mantener tu cuenta POVYA segura.</p>
+            <div class="tutorial-meta">
+              <span>⏱️ 6 min</span>
+              <a href="#" class="view-tutorial">Ver tutorial →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tutorial-card">
+          <div class="tutorial-image">💬</div>
+          <div class="tutorial-content">
+            <span class="tutorial-badge">Comunicación</span>
+            <h3>Contacto entre Usuarios</h3>
+            <p>Guía para comunicarte efectivamente con maestros, estudiantes y directivas.</p>
+            <div class="tutorial-meta">
+              <span>⏱️ 5 min</span>
+              <a href="#" class="view-tutorial">Ver tutorial →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA SOPORTE -->
+    <section class="support-cta">
+      <h2>¿No encontraste lo que buscabas?</h2>
+      <p>Nuestro equipo de soporte está listo para ayudarte con cualquier duda o problema</p>
+      <div class="support-buttons">
+        <a href="chat.html" class="btn-support">💬 Chat en Vivo</a>
+        <a href="mailto:sarabalserog@iesanjuanboscocampovaldes.edu.co" class="btn-support">📧 Enviar Email</a>
+        <a href="index.html#contacto" class="btn-support">📞 Llamar</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>&copy; 2025 POVYA. Todos los derechos reservados.</p>
+  </footer>
+ <script src="js/centro-ayuda.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mis Materias | POVYA</title>
+  <link rel="stylesheet" href="../css/Estudiantes_css/materias-estudiante.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo-container">
+      <img src="assets/img/1000320610.png" alt="POVYA" class="logo-img">
+      <span class="logo-text">POVYA</span>
+    </div>
+    <div class="header-buttons">
+      <button class="btn btn-back" onclick="history.back()">← Volver al Inicio</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">📚 Mis Materias</h1>
+    <p class="page-subtitle">Consulta tus materias activas, progreso y horarios de clases.</p>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number" id="totalMaterias">0</div>
+        <div class="stat-label">Total de Materias</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="horasSemanales">0</div>
+        <div class="stat-label">Horas/Semana</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="progresoPromedio">0%</div>
+        <div class="stat-label">Progreso Promedio</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="temasCompletados">0</div>
+        <div class="stat-label">Temas Completados</div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="filters">
+        <div class="filter-group">
+          <label>🔍 Buscar:</label>
+          <input type="text" id="searchInput" placeholder="Nombre de materia...">
+        </div>
+        <div class="filter-group">
+          <label>🎯 Estado:</label>
+          <select id="estadoFilter">
+            <option value="">Todas</option>
+            <option value="activa">En Progreso</option>
+            <option value="completada">Completadas</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">📅 Mi Horario Semanal</h2>
+      <table class="horario-table">
+        <thead>
+          <tr>
+            <th>Hora</th>
+            <th>Lunes</th>
+            <th>Martes</th>
+            <th>Miércoles</th>
+            <th>Jueves</th>
+            <th>Viernes</th>
+          </tr>
+        </thead>
+        <tbody id="horarioTable">
+          <tr>
+            <td>7:00 - 8:00</td>
+            <td class="has-class" onclick="verMateriaDetalle(5)">Inglés</td>
+            <td class="has-class" onclick="verMateriaDetalle(5)">Inglés</td>
+            <td class="has-class" onclick="verMateriaDetalle(1)">Matemáticas</td>
+            <td class="has-class" onclick="verMateriaDetalle(5)">Inglés</td>
+            <td class="has-class" onclick="verMateriaDetalle(2)">Ciencias</td>
+          </tr>
+          <tr>
+            <td>8:00 - 9:00</td>
+            <td class="has-class" onclick="verMateriaDetalle(1)">Matemáticas</td>
+            <td class="has-class" onclick="verMateriaDetalle(2)">Ciencias</td>
+            <td class="has-class" onclick="verMateriaDetalle(5)">Inglés</td>
+            <td class="has-class" onclick="verMateriaDetalle(1)">Matemáticas</td>
+            <td class="has-class" onclick="verMateriaDetalle(3)">Español</td>
+          </tr>
+          <tr>
+            <td>9:00 - 10:00</td>
+            <td class="has-class" onclick="verMateriaDetalle(3)">Español</td>
+            <td class="has-class" onclick="verMateriaDetalle(1)">Matemáticas</td>
+            <td class="has-class" onclick="verMateriaDetalle(2)">Ciencias</td>
+            <td class="has-class" onclick="verMateriaDetalle(3)">Español</td>
+            <td class="has-class" onclick="verMateriaDetalle(1)">Matemáticas</td>
+          </tr>
+          <tr>
+            <td>10:00 - 11:00</td>
+            <td class="has-class" onclick="verMateriaDetalle(4)">Historia</td>
+            <td class="has-class" onclick="verMateriaDetalle(3)">Español</td>
+            <td class="has-class" onclick="verMateriaDetalle(4)">Historia</td>
+            <td class="has-class" onclick="verMateriaDetalle(2)">Ciencias</td>
+            <td class="has-class" onclick="verMateriaDetalle(1)">Matemáticas</td>
+          </tr>
+          <tr>
+            <td>11:00 - 12:00</td>
+            <td>-</td>
+            <td class="has-class" onclick="verMateriaDetalle(4)">Historia</td>
+            <td class="has-class" onclick="verMateriaDetalle(3)">Español</td>
+            <td class="has-class" onclick="verMateriaDetalle(2)">Ciencias</td>
+            <td class="has-class" onclick="verMateriaDetalle(6)">Ed. Física</td>
+          </tr>
+          <tr>
+            <td>14:00 - 15:00</td>
+            <td class="has-class" onclick="verMateriaDetalle(6)">Ed. Física</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">📖 Detalle de Materias</h2>
+      <div id="materiasList" class="materias-grid"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <div class="empty-state-icon">🔍</div>
+        <p>No se encontraron materias con los filtros seleccionados.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="notification" class="notification"></div>
+  <script src="../js/Estudiante_js/materias-estudiante.js"></script>
+</body>
+</html>

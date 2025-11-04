@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Administración de Grupos y Cursos - POVYA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Alice&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/Directivas_css/grupo-directivas.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <div class="header-logo">P</div>
+      <div class="header-title">POVYA</div>
+    </div>
+    <nav class="header-nav">
+      <a href="../directivas.html">Panel Principal</a>
+      <a href="estudiantes-directivas.html">Estudiantes</a>
+      <a href="maestros-directivas.html">Maestros</a>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <h1 class="page-title">Administración de Grupos y Cursos</h1>
+    <p class="page-subtitle">Gestiona grupos, asigna maestros, materias y crea horarios</p>
+
+    <div class="form-container">
+      <h2 class="form-title">Registrar Nuevo Grupo</h2>
+      <form id="grupoForm">
+        <input type="hidden" id="institucionId" value="1">
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="grado">Grado *</label>
+            <select id="grado" required>
+              <option value="">Seleccionar grado</option>
+              <option value="6">6°</option>
+              <option value="7">7°</option>
+              <option value="8">8°</option>
+              <option value="9">9°</option>
+              <option value="10">10°</option>
+              <option value="11">11°</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="seccion">Sección *</label>
+            <select id="seccion" required>
+              <option value="">Seleccionar sección</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="tutor">Director de Grupo</label>
+            <select id="tutor">
+              <option value="">Sin asignar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Estudiantes del grupo</label>
+          <select id="estudiantesSelect" multiple></select>
+          <small>Selecciona los estudiantes que pertenecerán al grupo</small>
+        </div>
+
+        <div class="asignaciones-section">
+          <h3>Asignar Materias, Maestros y Horarios</h3>
+          <p style="color: #666; font-size: 14px; margin-bottom: 15px;">
+            💡 Cada materia se creará con su día y horario asignado
+          </p>
+          <div id="asignacionesContainer"></div>
+          <button type="button" class="btn btn-secondary btn-small" onclick="agregarAsignacion()">+ Agregar Materia con Horario</button>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Crear Grupo con Horarios</button>
+      </form>
+    </div>
+
+    <div class="table-container">
+      <h2 class="table-title">Grupos Registrados</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Grupo</th>
+            <th>Director</th>
+            <th>Estudiantes</th>
+            <th>Materias</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="gruposTableBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div class="modal" id="editarGrupoModal">
+    <div class="modal-content modal-large">
+      <h2 class="modal-header">✏️ Editar Grupo: <span id="editGrupoNombre"></span></h2>
+      <input type="hidden" id="editGrupoId">
+
+      <div class="form-group">
+        <label>Director de Grupo</label>
+        <select id="editTutor">
+          <option value="">Sin asignar</option>
+        </select>
+      </div>
+
+      <div class="estudiantes-editor">
+        <div class="estudiantes-column">
+          <h3>👥 Estudiantes Actuales</h3>
+          <div id="estudiantesActualesList" class="estudiantes-list"></div>
+        </div>
+        <div class="estudiantes-column">
+          <h3>➕ Agregar Estudiantes</h3>
+          <div id="estudiantesDisponiblesList" class="estudiantes-list"></div>
+        </div>
+      </div>
+
+      <div class="modal-buttons">
+        <button type="button" class="btn btn-secondary" onclick="cerrarModalEditarGrupo()">Cancelar</button>
+        <button type="button" class="btn btn-primary" onclick="guardarCambiosGrupo()">💾 Guardar Cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="horarioModal">
+    <div class="modal-content modal-large">
+      <h2 class="modal-header">📅 Horario de <span id="horarioGrupoNombre"></span></h2>
+      <div style="overflow-x: auto;">
+        <table class="horario-table">
+          <thead>
+            <tr>
+              <th>Hora</th>
+              <th>Lunes</th>
+              <th>Martes</th>
+              <th>Miércoles</th>
+              <th>Jueves</th>
+              <th>Viernes</th>
+              <th>Sábado</th>
+            </tr>
+          </thead>
+          <tbody id="horarioTablaBody"></tbody>
+        </table>
+      </div>
+      <div class="modal-buttons">
+        <button type="button" class="btn btn-secondary" onclick="cerrarModalHorario()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/Directiva_js/grupos-cursos.js"></script>
+</body>
+</html>

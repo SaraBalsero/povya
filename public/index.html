@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POVYA - Inicio</title>
+
+  <!-- Conexión al CSS -->
+  <link rel="stylesheet" href="css/index.css">
+
+  <!-- Fuente Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Alice&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ========================================
+       HEADER CON BOTONES DE ACCESO
+       ======================================== -->
+  <header>
+    <div class="logo-container">
+      <span class="logo">POVYA</span>
+      <img src="assets/img/1000320610.png" alt="Logo complemento" class="logo-img">
+    </div>
+
+    <div class="header-buttons">
+      <a href="login.html" class="header-btn">Iniciar Sesión</a>
+      <a href="register.html" class="header-btn">Registrarse</a>
+    </div>
+  </header>
+
+  <!-- ========================================
+       SECCIÓN HERO - BIENVENIDA PRINCIPAL
+       ======================================== -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">Bienvenido a POVYA</h1>
+      <p class="hero-subtitle">"Planifica, Organiza, Visualiza y Aprende"</p>
+      <p class="hero-description">
+        La plataforma educativa integral que conecta estudiantes, maestros y directivas 
+        para una experiencia académica más eficiente y organizada.
+      </p>
+      <div class="hero-buttons">
+        <a href="register.html" class="btn-primary">Crear Cuenta</a>
+        <a href="#que-es-povya" class="btn-secondary">Conocer Más</a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="assets/img/ovy.jpg" alt="Ilustración POVYA">
+    </div>
+  </section>
+
+  <!-- ========================================
+       SECCIÓN: ¿QUÉ ES POVYA?
+       ======================================== -->
+  <section id="que-es-povya" class="info-section">
+    <div class="container">
+      <h2 class="section-title">¿Qué es POVYA?</h2>
+      <p class="section-description">
+        POVYA es una plataforma educativa diseñada para facilitar la gestión académica 
+        y mejorar la comunicación entre todos los miembros de la comunidad educativa. 
+        Nuestra misión es proporcionar herramientas digitales que optimicen el proceso 
+        de enseñanza-aprendizaje.
+      </p>
+
+      <div class="features-grid">
+  <div class="feature-card">
+    <div class="feature-icon">
+      <img src="assets/img/educacion.png" alt="Gestión Académica">
+    </div>
+    <h3 class="feature-title">Gestión Académica</h3>
+    <p class="feature-text">
+      Organiza materias, tareas, exámenes y planes de estudio en un solo lugar.
+    </p>
+  </div>
+
+  <div class="feature-card">
+    <div class="feature-icon">
+      <img src="assets/img/chat.png" alt="Comunicación Efectiva">
+    </div>
+    <h3 class="feature-title">Comunicación Efectiva</h3>
+    <p class="feature-text">
+      Mantén contacto directo entre estudiantes, maestros y directivas.
+    </p>
+  </div>
+
+  <div class="feature-card">
+    <div class="feature-icon">
+      <img src="assets/img/calendario.png" alt="Calendario Integrado">
+    </div>
+    <h3 class="feature-title">Calendario Integrado</h3>
+    <p class="feature-text">
+      Nunca te pierdas una fecha importante con nuestro sistema de cronogramas.
+    </p>
+  </div>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       SECCIÓN: OBJETIVO DE POVYA
+       ======================================== -->
+  <section class="objective-section">
+    <div class="container">
+      <h2 class="section-title">Nuestro Objetivo</h2>
+      <div class="objective-content">
+        <div class="objective-text">
+          <p>
+            En POVYA buscamos transformar la experiencia educativa mediante la tecnología, 
+            proporcionando un espacio digital donde estudiantes, maestros y directivas 
+            puedan colaborar de manera eficiente.
+          </p>
+          <p>
+            Nuestro objetivo principal es reducir la carga administrativa, mejorar la 
+            comunicación y permitir que cada usuario se enfoque en lo que realmente importa: 
+            <strong>el aprendizaje y el crecimiento académico</strong>.
+          </p>
+        </div>
+        <div class="objective-image">
+          <img src="assets/img/ovy_objetivos.jpg" alt="Objetivo POVYA">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       SECCIÓN: UTILIDADES DE POVYA
+       ======================================== -->
+  <section class="utilities-section">
+    <div class="container">
+      <h2 class="section-title">¿Para Qué Sirve POVYA?</h2>
+      
+      <div class="utilities-tabs">
+        <button class="tab-btn active" data-target="estudiante">Para Estudiantes</button>
+        <button class="tab-btn" data-target="maestro">Para Maestros</button>
+        <button class="tab-btn" data-target="directiva">Para Directivas</button>
+      </div>
+
+      <div id="utility-estudiante" class="utility-content active">
+        <ul class="utility-list">
+          <li>✅ Accede a todos tus materiales de estudio en un solo lugar</li>
+          <li>✅ Consulta tu cronograma de tareas, exámenes y actividades</li>
+          <li>✅ Mantente informado de eventos y anuncios escolares</li>
+          <li>✅ Encuentra como comunícarte con tus maestros de forma directa</li>
+        </ul>
+      </div>
+
+      <div id="utility-maestro" class="utility-content">
+        <ul class="utility-list">
+          <li>✅ Gestiona tus planes de estudio y materiales didácticos</li>
+          <li>✅ Programa actividades, tareas y exámenes en el cronograma</li>
+          <li>✅ Consulta información de tus estudiantes por grupo</li>
+          <li>✅ Comparte recursos educativos de manera organizada</li>
+        </ul>
+      </div>
+
+      <div id="utility-directiva" class="utility-content">
+        <ul class="utility-list">
+          <li>✅ Asigna maestros a grupos y materias</li>
+          <li>✅ Gestiona estudiantes y organiza grupos académicos</li>
+          <li>✅ Supervisa el calendario escolar completo</li>
+          <li>✅ Genera reportes y anuncios institucionales</li>
+          <li>✅ Comunica anuncios generales a toda la comunidad</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       SECCIÓN: QUIÉNES SOMOS
+       ======================================== -->
+  <section id="quienes-somos" class="about-section">
+    <div class="container">
+      <h2 class="section-title">Quiénes Somos</h2>
+      <p class="section-description">
+        Somos un equipo de estudiantes comprometidos al desarrrollo de una página web que ayude a innovar la administración educativa con una plataforma visual y estructuralmente llamativa.
+      </p>
+
+      <div class="team-grid">
+        <div class="team-member">
+          <img src="assets/img/team/member1.jpg" alt="Miembro 1" class="team-photo">
+          <h3 class="team-name">Sara Sharin Balsero Gaviria</h3>
+          <p class="team-role">Líder, Desarrolladora y programadora Principal</p>
+        </div>
+
+        <div class="team-member">
+          <img src="assets/img/team/member2.jpg" alt="Miembro 2" class="team-photo">
+          <h3 class="team-name">Leslie Daniela Bernal Cañola</h3>
+          <p class="team-role">Diseñadora principal</p>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       SECCIÓN: SOPORTE Y CONTACTO
+       ======================================== -->
+  <section id="soporte" class="support-section">
+  <div class="container">
+    <h2 class="section-title">Soporte y Ayuda</h2>
+    <p class="section-description">
+      ¿Tienes problemas técnicos o dudas sobre cómo usar POVYA? 
+      Nuestro equipo de soporte está listo para ayudarte.
+    </p>
+
+    <div class="support-grid">
+      <!-- Centro de Ayuda -->
+      <div class="support-card">
+        <div class="support-icon">
+          <img src="assets/img/atencion-al-cliente.png" alt="Centro de Ayuda">
+        </div>
+        <h3>Centro de Ayuda</h3>
+        <p>Consulta nuestra base de conocimientos con tutoriales y guías paso a paso.</p>
+        <a href="centro-ayuda.html" class="support-link">Ir al Centro de Ayuda →</a>
+      </div>
+
+      <!-- Chat en Vivo -->
+      <div class="support-card">
+        <div class="support-icon">
+          <img src="assets/img/chatbot.png" alt="Chat en Vivo">
+        </div>
+        <h3>Chat en Vivo</h3>
+        <p>Chatea con nuestro equipo de soporte en tiempo real.</p>
+        <a href="chat-en-vivo.html" class="support-link">Iniciar Chat →</a>
+      </div>
+
+      <!-- Soporte por Email -->
+      <div class="support-card">
+        <div class="support-icon">
+          <img src="assets/img/email.png" alt="Soporte por Email">
+        </div>
+        <h3>Soporte por Email</h3>
+        <p>Envíanos tus consultas y te responderemos en menos de 24 horas.</p>
+        <a href="mailto:sarabalserog@iesanjuanboscocampovaldes.edu.co?subject=Soporte%20POVYA" 
+           class="support-link">
+          Enviar Email →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contact-section">
+  <div class="container">
+    <h2 class="section-title">Contáctanos</h2>
+    <p class="section-description">
+      ¿Tienes preguntas o sugerencias? Estamos aquí para escucharte.
+    </p>
+
+    <div class="contact-methods">
+      <!-- WhatsApp -->
+      <div class="contact-card">
+        <div class="contact-icon">
+          <img src="assets/img/whatsapp.png" alt="WhatsApp">
+        </div>
+        <h3>WhatsApp</h3>
+        <p>Escríbenos directamente</p>
+        <a href="https://wa.me/573001234567?text=Hola%20POVYA,%20quiero%20más%20información." 
+           target="_blank" 
+           class="contact-btn">
+          Enviar Mensaje
+        </a>
+      </div>
+
+      <!-- Correo -->
+      <div class="contact-card">
+        <div class="contact-icon">
+          <img src="assets/img/email.png" alt="Correo Electrónico">
+        </div>
+        <h3>Correo Electrónico</h3>
+        <p>contacto@povya.edu</p>
+        <a href="mailto:contacto@povya.edu?subject=Consulta%20desde%20el%20sitio%20web" 
+           class="contact-btn">
+          Enviar Email
+        </a>
+      </div>
+
+      <!-- Llamada -->
+      <div class="contact-card">
+        <div class="contact-icon">
+          <img src="assets/img/llamada-entrante.png" alt="Llámanos">
+        </div>
+        <h3>Llámanos</h3>
+        <p>+57 300 123 4567</p>
+        <a href="tel:+573001234567" class="contact-btn">Llamar Ahora</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3 class="footer-title">POVYA</h3>
+          <p>Planifica, Organiza, Visualiza y Aprende</p>
+        </div>
+
+        <div class="footer-section">
+          <h3 class="footer-title">Enlaces Rápidos</h3>
+          <ul class="footer-links">
+            <li><a href="#que-es-povya">¿Qué es POVYA?</a></li>
+            <li><a href="#quienes-somos">Quiénes Somos</a></li>
+            <li><a href="#soporte">Soporte</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+
+       <div class="footer-section">
+  <h3 class="footer-title">Síguenos</h3>
+  <div class="social-links">
+    <a href="https://www.facebook.com/tu_pagina" target="_blank" class="social-icon" aria-label="Facebook">
+      <img src="assets/img/facebook.png" alt="Facebook" />
+    </a>
+    <a href="https://www.instagram.com/tu_perfil" target="_blank" class="social-icon" aria-label="Instagram">
+      <img src="assets/img/instagram.png" alt="Instagram" />
+    </a>
+    <a href="https://twitter.com/tu_usuario" target="_blank" class="social-icon" aria-label="Twitter">
+      <img src="assets/img/logotipos.png" alt="Twitter" />
+    </a>
+  </div>
+</div>
+</div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 POVYA. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Conexión al JavaScript -->
+  <script src="js/index.js"></script>
+</body>
+</html>

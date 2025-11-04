@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POVYA - Directivas</title>
+
+    <!-- Fuentes externas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alice&display=swap" rel="stylesheet">
+
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="css/Directivas_css/index-directiva.css">
+</head>
+<body>
+    <!-- Botón menú móvil -->
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <!-- Side Panel -->
+    <aside class="side-panel" id="sidePanel">
+        <div class="profile-section">
+            <img src="assets/img/usuario.png" alt="Foto de perfil" class="profile-photo">
+            <div class="profile-name" id="directorName">Dra. María González</div>
+            <div class="profile-role">Directiva Académica</div>
+            <a href="Pág-Directivas/perfil-directivas.html" class="btn-view-profile">Ver Perfil Completo</a>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="Pág-Directivas/maestros-directivas.html" class="nav-item">
+                <span class="nav-icon">👨‍🏫</span>
+                <span>Gestión de Maestros</span>
+            </a>
+            <a href="Pág-Directivas/estudiantes-directivas.html" class="nav-item">
+                <span class="nav-icon">👨‍🎓</span>
+                <span>Gestión de Estudiantes</span>
+            </a>
+            <a href="Pág-Directivas/grupos_cursos.html" class="nav-item">
+                <span class="nav-icon">📚</span>
+                <span>Asignación de Materias y Cursos</span>
+            </a>
+            <a href="Pág-Directivas/calendario.html" class="nav-item">
+                <span class="nav-icon">📅</span>
+                <span>Calendario Escolar</span>
+            </a>
+            <a href="Pág-Directivas/anuncios-generales.html" class="nav-item">
+                <span class="nav-icon">📢</span>
+                <span>Anuncios Generales</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+        <!-- Header -->
+        <div class="content-header">
+            <h1 class="content-title">Panel de Directivas</h1>
+            <p class="content-subtitle">Gestión académica y administrativa del año escolar 2024-2025</p>
+        </div>
+
+        <!-- Tarjetas de estadísticas -->
+        <div class="quick-cards">
+            <div class="stat-card">
+                <div class="stat-icon">👨‍🏫</div>
+                <div class="stat-number" id="totalTeachers">24</div>
+                <div class="stat-label">Maestros Registrados</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👨‍🎓</div>
+                <div class="stat-number" id="totalStudents">458</div>
+                <div class="stat-label">Estudiantes Activos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏫</div>
+                <div class="stat-number" id="totalGroups">18</div>
+                <div class="stat-label">Grupos Creados</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div class="stat-number" id="totalSubjects">12</div>
+                <div class="stat-label">Materias Activas</div>
+            </div>
+        </div>
+
+        <!-- Asignación de materias -->
+        <div class="assignment-container">
+            <h2 class="section-title">📚 Asignación de Materias a Maestros</h2>
+            <form class="assignment-form" id="assignmentForm" onsubmit="assignSubject(event)">
+                <!-- Formulario aquí (igual que el original) -->
+            </form>
+
+            <div class="table-container">
+                <h3 class="section-title" style="font-size: 22px; margin-top: 30px;">Asignaciones Actuales</h3>
+                <table class="assignments-table" id="assignmentsTable">
+                    <thead>
+                        <tr>
+                            <th>Maestro</th>
+                            <th>Materias</th>
+                            <th>Grupos</th>
+                            <th>Total Estudiantes</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="assignmentsBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Gestión de grupos -->
+        <div class="assignment-container">
+            <h2 class="section-title">🏫 Gestión de Grupos y Estudiantes</h2>
+            <!-- Botones y tabla igual que el original -->
+        </div>
+    </main>
+
+    <!-- Modales igual que el original -->
+
+    <!-- JS principal -->
+    <script src="js/Directiva_js/directiva.js"></script>
+</body>
+</html>

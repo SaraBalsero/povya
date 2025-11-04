@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gestión de Anuncios | POVYA Directivas</title>
+  <link rel="stylesheet" href="../css/Directivas_css/anuncios-directivas.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo-container">
+      <span class="logo-text">🎓 POVYA - Directivas</span>
+    </div>
+    <div class="header-buttons">
+      <button class="btn btn-back" onclick="history.back()">← Volver al Panel</button>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="container">
+    <div class="page-header">
+      <h1 class="page-title">
+        <span>📢</span>
+        Gestión de Anuncios y Carrusel
+      </h1>
+      <p class="page-subtitle">Administra los anuncios e imágenes que verán maestros y estudiantes</p>
+    </div>
+
+    <!-- TABS PARA ANUNCIOS Y CARRUSEL -->
+    <div class="tabs">
+      <button class="tab active" onclick="cambiarTab(0)">📢 Anuncios</button>
+      <button class="tab" onclick="cambiarTab(1)">🖼️ Carrusel de Imágenes</button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 1: ANUNCIOS -->
+    <!-- ========================================== -->
+    <div class="tab-content active" id="tab-anuncios">
+      <!-- ESTADÍSTICAS -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number" id="totalAnuncios">0</div>
+          <div class="stat-label">Total de Anuncios</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="anunciosActivos">0</div>
+          <div class="stat-label">Anuncios Activos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="anunciosMaestros">0</div>
+          <div class="stat-label">Para Maestros</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="anunciosEstudiantes">0</div>
+          <div class="stat-label">Para Estudiantes</div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN PRINCIPAL -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">📋 Listado de Anuncios</h2>
+          <button class="btn-primary" onclick="abrirModalNuevo()">➕ Crear Anuncio</button>
+        </div>
+
+        <!-- FILTROS -->
+        <div class="filters">
+          <div class="filter-group">
+            <label>🔍 Buscar:</label>
+            <input type="text" id="searchInput" placeholder="Título o contenido...">
+          </div>
+          <div class="filter-group">
+            <label>👥 Destinatario:</label>
+            <select id="destinatarioFilter">
+              <option value="">Todos</option>
+              <option value="maestros">Maestros</option>
+              <option value="estudiantes">Estudiantes</option>
+              <option value="ambos">Ambos</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>⚠️ Prioridad:</label>
+            <select id="prioridadFilter">
+              <option value="">Todas</option>
+              <option value="alta">Alta</option>
+              <option value="media">Media</option>
+              <option value="baja">Baja</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>📊 Estado:</label>
+            <select id="estadoFilter">
+              <option value="">Todos</option>
+              <option value="activo">Activo</option>
+              <option value="inactivo">Inactivo</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- GRID DE ANUNCIOS -->
+        <div id="anunciosContainer" class="anuncios-grid"></div>
+
+        <div id="emptyState" class="empty-state" style="display: none;">
+          <div class="empty-state-icon">🔍</div>
+          <p class="empty-state-text">No se encontraron anuncios</p>
+          <p>Prueba ajustando los filtros de búsqueda</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: CARRUSEL DE IMÁGENES -->
+    <!-- ========================================== -->
+    <div class="tab-content" id="tab-carrusel">
+      <!-- ESTADÍSTICAS CARRUSEL -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number" id="totalImagenes">0</div>
+          <div class="stat-label">Total de Imágenes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="imagenesActivas">0</div>
+          <div class="stat-label">Imágenes Activas</div>
+        </div>
+      </div>
+
+      <!-- SECCIÓN CARRUSEL -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">🖼️ Imágenes del Carrusel</h2>
+          <button class="btn-primary" onclick="abrirModalImagenNueva()">➕ Agregar Imagen</button>
+        </div>
+
+        <p style="color: #666; margin-bottom: 20px;">
+          Las imágenes que agregues aquí aparecerán en el carrusel de las páginas principales de maestros y estudiantes.
+        </p>
+
+        <!-- GRID DE IMÁGENES -->
+        <div id="carruselContainer" class="carrusel-grid"></div>
+
+        <div id="emptyStateCarrusel" class="empty-state" style="display: none;">
+          <div class="empty-state-icon">🖼️</div>
+          <p class="empty-state-text">No hay imágenes en el carrusel</p>
+          <p>Agrega imágenes para mostrar en las páginas de maestros y estudiantes</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- MODAL AGREGAR/EDITAR ANUNCIO -->
+  <div id="anuncioModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Crear Anuncio</h3>
+        <button class="btn-close" onclick="cerrarModal()">&times;</button>
+      </div>
+      <form id="anuncioForm" onsubmit="guardarAnuncio(event)">
+        <input type="hidden" id="anuncioId">
+        
+        <div class="form-group">
+          <label>Título del Anuncio *</label>
+          <input type="text" id="titulo" required placeholder="Ej: Reunión General de Maestros">
+        </div>
+
+        <div class="form-group">
+          <label>Contenido *</label>
+          <textarea id="contenido" required placeholder="Describe el anuncio con detalle..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prioridad *</label>
+            <select id="prioridad" required>
+              <option value="">Seleccionar</option>
+              <option value="alta">🔴 Alta</option>
+              <option value="media">🟠 Media</option>
+              <option value="baja">🟢 Baja</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Estado *</label>
+            <select id="estado" required>
+              <option value="activo">✓ Activo</option>
+              <option value="inactivo">✗ Inactivo</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Destinatarios *</label>
+          <div class="checkbox-group">
+            <div class="checkbox-item">
+              <input type="checkbox" id="destMaestros" value="maestros">
+              <label for="destMaestros">👨‍🏫 Maestros</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="destEstudiantes" value="estudiantes">
+              <label for="destEstudiantes">👨‍🎓 Estudiantes</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Fecha de Publicación</label>
+          <input type="date" id="fechaPublicacion">
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" onclick="cerrarModal()">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar Anuncio</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL AGREGAR IMAGEN AL CARRUSEL -->
+  <div id="imagenModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Agregar Imagen al Carrusel</h3>
+        <button class="btn-close" onclick="cerrarModalImagen()">&times;</button>
+      </div>
+      <form id="imagenForm" onsubmit="guardarImagen(event)">
+        
+        <div class="form-group">
+          <label>Imagen *</label>
+          <input type="file" id="imagenInput" accept="image/*" required>
+          <small>Formatos permitidos: JPG, PNG, GIF, WEBP. Tamaño máximo: 5MB</small>
+        </div>
+
+        <!-- PREVISUALIZACIÓN -->
+        <div class="form-group">
+          <label>Previsualización:</label>
+          <div style="text-align: center; padding: 20px; background: #f5f5f5; border-radius: 8px;">
+            <img id="imagenPreview" src="" alt="Previsualización" style="max-width: 100%; max-height: 300px; display: none; border-radius: 8px;">
+            <p id="noPreview" style="color: #999;">No hay imagen seleccionada</p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Título (opcional)</label>
+          <input type="text" id="tituloImagen" placeholder="Describe la imagen...">
+        </div>
+
+        <div class="form-group">
+          <label>Orden</label>
+          <input type="number" id="ordenImagen" value="0" min="0">
+          <small>Las imágenes se muestran en orden ascendente (0, 1, 2...)</small>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" onclick="cerrarModalImagen()">Cancelar</button>
+          <button type="submit" class="btn-primary">Subir Imagen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIÓN -->
+  <div id="notification" class="notification"></div>
+
+  <script src="../js/Directiva_js/anuncios-generales.js"></script>
+</body>
+</html>

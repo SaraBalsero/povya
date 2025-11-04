@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil del Estudiante - POVYA</title>
+  <link rel="stylesheet" href="../css/Estudiantes_css/perfil-estudiante.css">
+</head>
+<body>
+
+  <!-- ======= HEADER ======= -->
+  <header>
+    <div class="logo-container">
+      <a href="../estudiante.html" class="logo">POVYA</a>
+      <img src="../assets/img/1000320610.png" alt="Logo" class="logo-image">
+    </div>
+    <nav class="nav-links">
+      <a href="../estudiante.html">Inicio</a>
+      <a href="ajustes.html">Ajustes</a>
+    </nav>
+  </header>
+
+  <!-- ======= PERFIL DEL ESTUDIANTE ======= -->
+  <main class="perfil-usuario">
+    <!-- Foto -->
+    <div class="foto-perfil">
+      <img src="../assets/img/usuario.png" alt="Foto de perfil" id="imgPerfil">
+      <a href="ajustes.html" class="btn-editar">Editar foto</a>
+    </div>
+
+    <!-- Datos con botón de edición -->
+    <div class="dato">
+      <label>Nombre completo</label>
+      <p id="nombre">Juan Sebastián Ramírez López</p>
+      <a href="ajustes.html#nombre" class="btn-editar">Editar</a>
+    </div>
+
+    <div class="dato">
+      <label>ID Estudiante</label>
+      <p id="id-estudiante">E-20245089</p>
+      <a href="ajustes.html#id-estudiante" class="btn-editar">Editar</a>
+    </div>
+
+    <div class="dato">
+      <label>Correo institucional</label>
+      <p id="correo">juan.ramirez@povya.edu.co</p>
+      <a href="ajustes.html#correo" class="btn-editar">Editar</a>
+    </div>
+
+    <div class="dato">
+      <label>Grado</label>
+      <p id="grado">9° A</p>
+      <a href="ajustes.html#grado" class="btn-editar">Editar</a>
+    </div>
+
+    <div class="dato">
+      <label>Fecha de nacimiento</label>
+      <p id="fecha-nacimiento">15 de marzo de 2009</p>
+      <a href="ajustes.html#fecha-nacimiento" class="btn-editar">Editar</a>
+    </div>
+
+    <div class="dato">
+      <label>Acudiente</label>
+      <p id="acudiente">María Fernanda López de Ramírez</p>
+      <a href="ajustes.html#acudiente" class="btn-editar">Editar</a>
+    </div>
+
+    <div class="dato">
+      <label>Teléfono de contacto</label>
+      <p id="telefono">+57 304 555 1234</p>
+      <a href="ajustes.html#telefono" class="btn-editar">Editar</a>
+    </div>
+
+    <div class="dato">
+      <label>Dirección</label>
+      <p id="direccion">Calle 45 #23-67, Medellín</p>
+      <a href="ajustes.html#direccion" class="btn-editar">Editar</a>
+    </div>
+
+    <!-- Botones de acción -->
+    <div class="actions">
+      <button class="logout-btn" onclick="location.href='../index.html'">Cerrar sesión</button>
+      <button class="settings-btn" onclick="location.href='ajustes-estudiante.html'">Ajustes</button>
+    </div>
+  </main>
+
+  <!-- JS -->
+  <script src="../js/Estudiante_js/perfil-estudiante.js"></script>
+</body>
+</html>
